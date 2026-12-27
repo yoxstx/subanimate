@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · SUBANIMATIONS</title>
+<style>
+  :root { --bg:#0F0E12; --panel:#1A191F; --text:#F6F3EE; --muted:#A8A4AE; --line:rgba(255,255,255,.1); --fire:#FF5A1F; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .bar { position:sticky; top:0; background:rgba(15,14,18,.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .bar__in { max-width:820px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; }
+  .brand i { width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#FF7A1F,#FF4A14); display:grid; place-items:center; }
+  .brand i::before { content:""; width:0; height:0; border-style:solid; border-width:5px 0 5px 8px; border-color:transparent transparent transparent #fff; translate:1px 0; }
+  main { max-width:820px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:clamp(30px,5vw,44px); line-height:1.05; letter-spacing:-.02em; margin:0 0 8px; }
+  .updated { color:var(--muted); font-size:14px; margin-bottom:36px; }
+  h2 { font-size:20px; margin:36px 0 10px; }
+  p, li { color:#D8D4DC; }
+  a { color:var(--fire); }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:700; }
+  .note { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:16px 18px; color:var(--muted); font-size:14.5px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; padding:22px 24px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar__in">
+  <a class="brand" href="/"><i></i>SUBANIMATIONS</a>
+  <a href="/">Back to the site</a>
+</div></div>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated 25 November 2026</p>
+
+  <p class="note">Short version: we store what we need to render your videos and run your account. We do not sell personal data. You can ask us to delete your account and its videos.</p>
+
+  <h2>What we store</h2>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>Email, display name, hashed password</td><td>Sign-in and receipts. Passwords are stored with PBKDF2-SHA256 and a random salt; we never see the plain password.</td></tr>
+    <tr><td>Credits, plan, purchase receipts, card brand and last four digits</td><td>Billing history and support. Full card numbers and security codes are never stored.</td></tr>
+    <tr><td>Prompts, scripts and the stories generated from them</td><td>Rendering and letting you re-open a story.</td></tr>
+    <tr><td>Rendered videos, posters and voice cache</td><td>Delivery and downloads.</td></tr>
+    <tr><td>A session cookie</td><td>Keeps you signed in. It is HttpOnly and SameSite=Lax.</td></tr>
+    <tr><td>Plugin link tokens</td><td>Lets the Roblox Studio plugin act for your account until you unlink it.</td></tr>
+  </table>
+
+  <h2>Voice processing</h2>
+  <p>Narration is generated with a neural text-to-speech service (Microsoft Edge neural voices by default, or ElevenLabs when this installation is configured with a key). The text of your script is sent to that service to produce audio. It is not used by us to train models.</p>
+
+  <h2>Cookies</h2>
+  <p>We use one essential cookie for your session. There are no advertising or cross-site tracking cookies.</p>
+
+  <h2>How long we keep things</h2>
+  <p>Videos and stories stay available until you delete them or ask us to close your account. Receipts are kept while the account exists for tax and support reasons. Voice cache files are kept to speed up repeat renders and can be cleared at any time.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Ask for a copy of your account data.</li>
+    <li>Ask us to delete your account, videos and stories.</li>
+    <li>Unlink the Studio plugin from Account → Studio plugin.</li>
+    <li>Clear the site cookie in your browser; you will start a new guest account.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>SUBANIMATIONS is for ages 13 and up. Buying credits requires age 18+ or permission from a parent or guardian. If we learn that a child under 13 created an account, we delete it.</p>
+
+  <h2>Contact</h2>
+  <p>Privacy requests: <a href="mailto:privacy@subanimations.com">privacy@subanimations.com</a>, or use the contact form on the site.</p>
+</main>
+<footer>© 2026 SUBANIMATIONS · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a></footer>
+</body>
+</html>

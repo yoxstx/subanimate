@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F0E12">
+  <title>SUBANIMATIONS — type a story, get a finished Roblox video</title>
+  <meta name="description" content="A Roblox Studio plugin that turns a story into a finished vertical video: cast, filmed, narrated and captioned inside your own Studio. Try it free.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF7A1F'/%3E%3Cstop offset='1' stop-color='%23FF4A14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8.5' fill='url(%23g)'/%3E%3Cpath d='M12.4 9.4c0-1.2 1.3-1.9 2.3-1.3l10.2 6.6c.9.6.9 1.9 0 2.5l-10.2 6.6c-1 .6-2.3-.1-2.3-1.3Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@900&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="logo-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1F"/><stop offset="1" stop-color="#FF4A14"/></linearGradient>
+      <symbol id="logo" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8.5" fill="url(#logo-tile)"/>
+        <rect x=".5" y=".5" width="31" height="31" rx="8" fill="none" stroke="#fff" stroke-opacity=".18"/>
+        <path d="M12.4 9.4c0-1.2 1.3-1.9 2.3-1.3l10.2 6.6c.9.6.9 1.9 0 2.5l-10.2 6.6c-1 .6-2.3-.1-2.3-1.3Z" fill="#fff"/>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5 9.8 14.2 2.5 12l7.3-2.2Z" fill="currentColor"/>
+        <circle cx="19.5" cy="4.5" r="1.6" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="brand" href="#top" aria-label="SUBANIMATIONS home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="brand__name">SUBANIMATIONS</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#voices">Voices</a>
+        <a href="#cast">Characters</a>
+        <a href="#pricing">Free access</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav__get" href="#get" data-open-get><span class="nav__get-long">Get my video</span><span class="nav__get-short" aria-hidden="true">Get video</span></a>
+      <a class="nav__acct" href="#account" data-open-account>Account<span class="nav__credits" id="nav-credits" hidden>100</span></a>
+      <button class="btn btn--sm btn--fire" type="button" data-open-install>Install free</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="demo-hero">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="tag"><span class="tag__dot"></span>Roblox Studio plugin · free while in beta</p>
+          <h1 class="hero__title">Type the story.<br>It films the video.</h1>
+          <p class="hero__sub">SUBANIMATIONS films inside Roblox Studio, then adds narration and captions. Try the live demo right here: type an idea and watch it write, film and caption a real 1080 × 1920 MP4.</p>
+          <div class="hero__cta">
+            <a class="btn btn--fire btn--lg" href="#demo" id="hero-try"><span class="btn__label">Try the live demo</span></a>
+            <button class="btn btn--ghost btn--lg" type="button" data-open-install>Install free</button>
+            <a class="btn btn--ghost btn--lg" href="#pricing">See what's free</a>
+          </div>
+        </div>
+
+        <div class="hero__panel">
+          <div class="hero__stagebar">
+            <p class="hero__panelcap"><span class="hero__live" aria-hidden="true"></span>Live demo<span class="hero__panelcap-dim"> · renders a real 1080 × 1920 MP4 right here</span></p>
+            <ul class="hero__features" aria-label="What the demo does">
+              <li>AI story or your script</li>
+              <li>19 real voices</li>
+              <li>Live render progress</li>
+              <li>Built-in video editor</li>
+            </ul>
+          </div>
+
+          <div class="rs" id="demo">
+            <div class="rs__bar">
+              <svg class="rs__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
+              <span class="rs__title">SUBANIMATIONS</span>
+              <span class="rs__tag">demo</span>
+              <span class="rs__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="rs__body">
+              <div class="rs__msgs" id="demo-msgs" aria-live="polite">
+                <div class="rs-msg rs-msg--ai">
+                  <p class="rs-who"><span class="rs-av"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg></span>SUBANIMATIONS</p>
+                  <p class="rs-said">What are we filming today? Paste a script, or give me one line and I'll write the story.</p>
+                  <div class="rs-chips">
+                    <button type="button" data-prompt="A town where every wish costs a memory">A wish costs a memory</button>
+                    <button type="button" data-prompt="The last kid on the school bus">The last kid on the bus</button>
+                  </div>
+                </div>
+                <div class="rs__empty" id="demo-empty" aria-hidden="true">
+                  <span class="rs__empty-ic"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#spark"/></svg></span>
+                  <p>One line in.<br>A finished short out.</p>
+                  <span>Pick a prompt above, or type your own.</span>
+                </div>
+              </div>
+
+              <div class="rs__dock">
+                <div class="rs__toprow">
+                  <div class="rs__seg" role="group" aria-label="How to make it">
+                    <button type="button" data-mode="script" aria-pressed="false">Paste my script</button>
+                    <button type="button" data-mode="write" aria-pressed="true">Write it for me</button>
+                  </div>
+                  <button type="button" class="rs__voice" id="demo-voice">Voice:&nbsp;&nbsp;<span>Adam · Deeper</span>&nbsp;&nbsp;›</button>
+                  <span class="rs__credits" id="demo-credits" title="Credits left">100 credits</span>
+                </div>
+                <div class="rs__composer">
+                  <textarea id="demo-input" rows="1" aria-label="Your video idea" placeholder="Describe your video idea"></textarea>
+                  <button type="button" class="rs__send" id="demo-send" aria-label="Send">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M12 5.5 6.5 11M12 5.5 17.5 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero__demo-foot">Every finished video comes with a caption-free master, separate voice and music stems, editable subtitles and a timeline. Press <b>Edit video</b> after a render to trim or split clips, restyle subtitles and mix in your own audio — then export a fresh MP4. Still free, still no watermark.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL EXPORT -->
+    <section class="reel" id="reel">
+      <div class="wrap reel__in">
+        <div class="stage">
+          <div class="stage__glow" aria-hidden="true"></div>
+          <figure class="phone">
+            <div class="phone__screen">
+              <div class="phone__scene" aria-hidden="true">
+                <span class="phone__sky"></span>
+                <span class="phone__moon"></span>
+                <span class="phone__house phone__house--a"></span>
+                <span class="phone__house phone__house--b"></span>
+                <span class="phone__figure"></span>
+                <span class="phone__grain"></span>
+                <span class="phone__fade"></span>
+              </div>
+              <video class="phone__video" id="reel-video" src="/media/videos/DEMO01.mp4"
+                     poster="/media/thumbs/DEMO01.jpg" playsinline muted loop preload="metadata"
+                     aria-label="A short made with SUBANIMATIONS: Nobody Tell the Teacher"></video>
+              <button class="phone__play" id="reel-play" type="button">
+                <span class="phone__playic" aria-hidden="true"></span>
+                <span class="phone__playtx">Watch the demo</span>
+              </button>
+              <button class="phone__sound" id="phone-sound" type="button" aria-pressed="false" aria-label="Turn sound on">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-off" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3 2.5-2.5-1.4-1.4L15 10.6l-2.5-2.5-1.4 1.4L13.6 12l-2.5 2.5 1.4 1.4 2.5-2.5 2.5 2.5 1.4-1.4L16.4 12z"/><path class="ico-on" d="M4 9v6h4l5 4V5L8 9H4zm11.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM13 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-.9 7-4.5 7-8.8s-3-7.9-7-8.8z"/></svg>
+                <span class="phone__soundlabel">Sound</span>
+              </button>
+            </div>
+            <figcaption class="phone__cap">Made with SUBANIMATIONS · Nobody Tell the Teacher</figcaption>
+          </figure>
+
+          <div class="bubble bubble--prompt" aria-hidden="true">
+            <span class="bubble__who">You</span>
+            <p>Surprise me with something that would go viral</p>
+          </div>
+          <div class="bubble bubble--out" aria-hidden="true">
+            <svg class="bubble__mark" viewBox="0 0 32 32"><use href="#logo"/></svg>
+            <p><b>Filmed.</b> 1080 × 1920, narrated, captioned.</p>
+          </div>
+        </div>
+
+        <div class="reel__copy">
+          <h2 class="h2">This came out of it. Unedited.</h2>
+          <p class="lede">Turn on sound to hear the voice.</p>
+          <ul class="facts" aria-label="What you get">
+            <li>Your script or an AI story</li>
+            <li>19 neural voices · all free</li>
+            <li>46 characters, or any Roblox username</li>
+            <li>1080 × 1920 MP4</li>
+          </ul>
+          <div class="reel__dl">
+            <a class="btn btn--ghost btn--lg" href="/media/videos/DEMO01.mp4" download="SUBANIMATIONS-demo.mp4" data-dl="DEMO01"><span class="btn__label">Download this demo</span></a>
+            <button class="btn btn--quiet btn--lg" type="button" data-open-editor="DEMO01"><span class="btn__label">Open in the editor</span></button>
+          </div>
+          <p class="reel__hint">Trim it, rewrite the subtitles, swap the music and export your own cut.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="sect-head">
+          <h2 class="h2">How it works</h2>
+          <p class="lede">Open SUBANIMATIONS from the Plugins tab in Roblox Studio.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step__shot step__shot--chat">
+              <div class="mini mini--chat" aria-hidden="true">
+                <div class="mini__bar">
+                  <svg viewBox="0 0 32 32"><use href="#logo"/></svg>
+                  <span>SUBANIMATIONS</span>
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="mini__msgs">
+                  <div class="rs-msg rs-msg--ai"><p class="rs-said">Make it creepy. Night, fog, bad ending.</p></div>
+                  <div class="rs-msg rs-msg--you"><p class="rs-bubble">In this town, your shadow tells on you</p></div>
+                  <div class="rs-msg rs-msg--ai">
+                    <p class="rs-who"><span class="rs-av"><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><use href="#spark"/></svg></span>SUBANIMATIONS</p>
+                    <p class="rs-said">Writing your story. You can read it before filming.</p>
+                  </div>
+                </div>
+                <div class="mini__dock">
+                  <div class="rs__seg rs__seg--mini"><span>Paste my script</span><span class="is-on">Write it for me</span></div>
+                  <div class="mini__composer"><span>Ask for a change or send a new idea</span><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="step__text">
+              <span class="step__n">1</span>
+              <h3>Start with a script or an idea</h3>
+              <p>Paste a script or pick one. SUBANIMATIONS can also write the whole story from your idea.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step__shot step__shot--card">
+              <div class="mini mini--card" aria-hidden="true">
+                <p class="mini__eyebrow">Review your story</p>
+                <p class="mini__title">The Memory Tax</p>
+                <div class="mini__tags"><span>7 shots</span><span>62 words</span><span class="is-ai">Boy</span><span class="is-ai">Mom</span><span class="is-ai">Little Brother</span></div>
+                <p class="mini__script"><span>In this town, memories are currency. Every wish costs one. My brother wished for a dog, so now he forgets our mom's face…</span></p>
+                <p class="mini__hint">Edit your story, then press Film it.</p>
+                <div class="mini__btns"><span class="mini__film">▶ Film it</span><span class="mini__discard">Discard</span></div>
+              </div>
+            </div>
+            <div class="step__text">
+              <span class="step__n">2</span>
+              <h3>Read it before it films</h3>
+              <p>Edit the story, then press <b>Film it</b>.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step__shot step__shot--lib">
+              <div class="mini mini--lib" aria-hidden="true">
+                <div class="libcard libcard--a"><span>CANNOT</span></div>
+                <div class="libcard libcard--b"><span>DARK</span></div>
+                <div class="libcard libcard--c"><span>MOM</span></div>
+                <div class="libcard libcard--d"><span>WISH</span></div>
+              </div>
+            </div>
+            <div class="step__text">
+              <span class="step__n">3</span>
+              <h3>Download your short</h3>
+              <p>Find your code under <b>My videos</b>. Enter it on <a href="#get" data-open-get>Get my video</a>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- VOICES -->
+    <section class="voices" id="voices">
+      <div class="wrap">
+        <div class="sect-head sect-head--row">
+          <div>
+            <h2 class="h2">Try the voices</h2>
+            <p class="lede">Every voice is a real neural model. Tap one to hear it read this line.</p>
+          </div>
+          <blockquote class="sample" id="sample-line">
+            <p>They said every kid in town gets one wish. I wished to remember everything. That was the mistake.</p>
+            <footer><span id="now-playing">Tap a voice to hear it read this</span><span class="sample__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></footer>
+          </blockquote>
+        </div>
+
+        <ul class="vgrid" id="voices-list" aria-live="polite">
+          <li class="voice voice--ghost"><span class="voice__play"></span><span class="voice__name">Loading voices…</span><span class="voice__meta">Real neural samples</span></li>
+        </ul>
+
+        <h3 class="voices__sub">Every voice is unlocked</h3>
+        <ul class="vgrid vgrid--free" id="voices-free"></ul>
+        <p class="voices__note">Set the voice speed in the plugin.</p>
+      </div>
+    </section>
+
+    <!-- CAST -->
+    <section class="cast" id="cast">
+      <div class="wrap">
+        <div class="sect-head">
+          <h2 class="h2">Name your cast</h2>
+          <p class="lede">Type up to three names for your next video. Roblox usernames work too.</p>
+        </div>
+      </div>
+
+      <div class="wall" aria-hidden="true">
+        <div class="wall__row" data-dir="left"><div class="wall__track" id="wall-a"></div></div>
+        <div class="wall__row" data-dir="right"><div class="wall__track" id="wall-b"></div></div>
+      </div>
+
+      <div class="wrap">
+        <div class="addme">
+          <form class="addme__ui" id="cast-form">
+            <label class="sr-only" for="cast-name">Cast names</label>
+            <input class="addme__field" id="cast-name" type="text" maxlength="64" autocomplete="off"
+                   spellcheck="false" placeholder="Emma, Noah, Luna">
+            <button class="addme__btn" type="submit">Use cast</button>
+          </form>
+          <p id="cast-note">Type up to three names, separated by commas. They star in your next story.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOK -->
+    <section class="look" id="look">
+      <div class="wrap look__in">
+        <div class="fan" aria-hidden="true">
+          <div class="fan__img fan__img--a"><span class="fan__cap">WISH</span><span class="fan__cap fan__cap--sub">COSTS</span></div>
+          <div class="fan__img fan__img--b"><span class="fan__cap fan__cap--key">MEMORY</span></div>
+          <div class="fan__img fan__img--c"><span class="fan__cap fan__cap--shock">GONE</span></div>
+        </div>
+        <div class="look__copy">
+          <h2 class="h2">Captions and styles</h2>
+          <p class="lede">Captions follow the voice, one word at a time. Pick your colors.</p>
+          <p class="capdemo" aria-label="Caption example: a normal word, a key word, a shock word"><span>every</span><span class="is-key">wish</span><span class="is-shock">costs</span></p>
+          <ul class="styles">
+            <li><button type="button" data-genre="mystery"><b>Viral</b><span>The classic In This Town look</span></button></li>
+            <li><button type="button" data-genre="horror"><b>Creepy</b><span>Night, fog and a bad ending</span></button></li>
+            <li><button type="button" data-genre="heartfelt"><b>Feel-good</b><span>Warm sunset, happy tears</span></button></li>
+            <li><button type="button" data-genre="comedy"><b>Funny</b><span>Bright day and a punchline</span></button></li>
+            <li><button type="button" data-genre="epic" data-fast="1"><b>Quick test</b><span>Lower quality, renders faster</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE ACCESS -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="sect-head">
+          <h2 class="h2">Everything is free right now</h2>
+          <p class="lede">No credits, no card, no trial. Film as many videos as you want, with every voice and no watermark.</p>
+        </div>
+
+        <div class="price">
+          <article class="try try--free">
+            <span class="try__badge">100% free</span>
+            <div class="try__copy">
+              <p class="try__title">Unlimited videos. Every voice. No watermark.</p>
+              <p class="try__sub">Write with AI or paste your own script, name your cast, pick the style, then film a 1080 × 1920 short. Nothing is locked, metered or on a timer.</p>
+            </div>
+            <button class="btn btn--fire btn--lg" type="button" data-open-install><span class="btn__label">Install free</span></button>
+            <p class="try__how">Open <b>Plugins → SUBANIMATIONS</b>, or use the live demo above. Ages 13 and up.</p>
+          </article>
+
+          <article class="try">
+            <span class="try__badge">Your call</span>
+            <div class="try__copy">
+              <p class="try__title">You control the story, cast and look</p>
+              <p class="try__sub">Describe the video in plain words. Add <b>Cast: Emma, Noah</b> or <b>Style: horror</b> to the prompt, or paste a script with named speakers. SUBANIMATIONS keeps your characters and lines.</p>
+            </div>
+            <button class="btn btn--quiet btn--lg" type="button" data-open-get><span class="btn__label">Get a video</span></button>
+            <p class="try__how">Videos are saved to your account with a six-character code.</p>
+          </article>
+
+          <div class="price__group">
+            <div class="price__label">
+              <h2>No paywall, no trial clock</h2>
+              <p>SUBANIMATIONS is in beta, so the whole product is open. There is nothing to upgrade and nothing that expires.</p>
+            </div>
+            <ul class="packs">
+              <li class="pack">
+                <p class="pack__name">Unlimited renders</p>
+                <p class="pack__videos"><b>∞</b> videos <span>Film AI stories or your own scripts back to back.</span></p>
+                <p class="pack__credits">1080 × 1920 · 30 fps</p>
+                <p class="pack__price">$0</p>
+              </li>
+              <li class="pack">
+                <p class="pack__name">All 19 voices</p>
+                <p class="pack__videos"><b>19</b> voices <span>Neural narration, word-level captions, music and sound.</span></p>
+                <p class="pack__credits">Clean MP4, no watermark</p>
+                <p class="pack__price">$0</p>
+              </li>
+            </ul>
+            <p class="price__fine">If paid plans ever return, everything you make now stays yours and unwatermarked. See the <a href="/terms">Terms</a>.</p>
+          </div>
+        </div>
+
+        <p class="pricing__more"><button class="btn btn--ghost" type="button" data-open-costs>How filming works</button></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__in">
+        <h2 class="h2">Questions</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Where's my video?</summary>
+            <p>Find the code under <b>My videos</b> in the plugin. Enter it on <a href="#get" data-open-get>Get my video</a> and download within 3 days.</p>
+          </details>
+          <details>
+            <summary>Do I need to know how to build in Studio?</summary>
+            <p>No. SUBANIMATIONS sets up and films the scenes for you.</p>
+          </details>
+          <details>
+            <summary>Can I use my own script?</summary>
+            <p>Use <b>Paste my script</b>. SUBANIMATIONS keeps every word and turns it into shots, voices and captions.</p>
+          </details>
+          <details>
+            <summary>Can I read the story before it films?</summary>
+            <p>Yes. Edit the story, then press <b>Film it</b>.</p>
+          </details>
+          <details>
+            <summary>Can I be in the video?</summary>
+            <p>Yes. Enter your Roblox username under <b>Cast</b>.</p>
+          </details>
+          <details>
+            <summary>What do I get at the end?</summary>
+            <p>A vertical MP4 with voice and captions, ready to post.</p>
+          </details>
+          <details>
+            <summary>Can I edit a video after it films?</summary>
+            <p>Yes. Press <b>Edit video</b> after a render (or <b>Open in the editor</b> under the demo) to trim or split clips, add, remove or rewrite subtitles, change their style, upload extra audio and set track volumes. Exporting makes a new MP4 with its own code, so the original stays untouched. <a href="#demo" id="faq-editor-link">Try the editor on the demo</a>.</p>
+          </details>
+          <details>
+            <summary>Will it post videos for me?</summary>
+            <p>No. You download the video and post it yourself.</p>
+          </details>
+          <details>
+            <summary>How much will it cost?</summary>
+            <p>Nothing. SUBANIMATIONS is free while in beta: unlimited videos, every voice, no watermark, no card and no trial. <a href="#pricing">See what is included</a>.</p>
+          </details>
+          <details>
+            <summary>Is this made by Roblox?</summary>
+            <p>No. SUBANIMATIONS is an independent tool and is not affiliated with, endorsed by, or sponsored by Roblox Corporation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- START -->
+    <section class="join" id="start">
+      <div class="wrap join__in">
+        <div class="join__copy">
+          <h2 class="h2">Start making videos.</h2>
+          <p class="lede">Unlimited videos, free while SUBANIMATIONS is in beta.</p>
+          <ul class="join__perks">
+            <li>No card, no credits, no trial</li>
+            <li>Every voice and no watermark</li>
+            <li>Ages 13 and up</li>
+          </ul>
+        </div>
+
+        <div class="join__card">
+          <ol class="start-steps">
+            <li>
+              <p class="start-steps__t">Install the plugin</p>
+              <p class="start-steps__d">In Roblox Studio, open <b>Plugins → SUBANIMATIONS</b>.</p>
+              <button class="btn btn--fire btn--block btn--lg" type="button" data-open-install>Install free</button>
+            </li>
+            <li>
+              <p class="start-steps__t">Link your account</p>
+              <p class="start-steps__d">In <b>Account → Studio plugin</b>, press <b>Create link code</b>. Then open <b>Plugins → SUBANIMATIONS → Link account</b> and type the six-character code there. The code is one-time, expires in 15 minutes, and the plugin never sees your password.</p>
+              <a class="btn btn--ghost btn--block" href="#account" data-open-account>Get a link code</a>
+            </li>
+            <li>
+              <p class="start-steps__t">Write, film, download</p>
+              <p class="start-steps__d">Describe your video, press <b>Film it</b>, then open the finished MP4 from your account.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div class="foot__brand">
+          <a class="brand" href="#top">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="brand__name">SUBANIMATIONS</span>
+          </a>
+          <p class="foot__tag">A Roblox Studio plugin that turns your story into a finished vertical video, filmed inside your own Studio.</p>
+          <p class="foot__tag foot__credit">Independent tool for Roblox creators. Not affiliated with Roblox Corporation.</p>
+        </div>
+        <nav class="foot__cols" aria-label="Footer">
+          <div class="foot__col">
+            <p class="foot__h">Product</p>
+            <ul>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#voices">Voices</a></li>
+              <li><a href="#cast">Characters</a></li>
+              <li><a href="#pricing">Free access</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#start">Get started</a></li>
+              <li><a href="#account" data-open-account>Your account</a></li>
+            </ul>
+          </div>
+          <div class="foot__col">
+            <p class="foot__h">Legal</p>
+            <ul>
+              <li><a href="/terms">Terms</a></li>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/refunds">Refunds</a></li>
+            </ul>
+          </div>
+          <div class="foot__col">
+            <p class="foot__h">Contact</p>
+            <ul>
+              <li><a href="#contact" data-open-contact>Send a message</a></li>
+              <li><a href="/press">Press</a></li>
+              <li><a href="/privacy">Privacy requests</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="foot__bottom">
+        <p class="foot__copy">© 2026 SUBANIMATIONS</p>
+        <p class="foot__legal">Not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- install -->
+  <dialog class="code-ask" id="install-dialog" aria-labelledby="install-title">
+    <div class="code-ask__box">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="install-title">Install SUBANIMATIONS</p>
+      <p class="code-ask__sub">The plugin is a real <b>.rbxmx</b> model file. It opens a dock inside Roblox Studio and films on your machine.</p>
+      <ol class="howto">
+        <li><b>Download</b> the plugin file.</li>
+        <li>In Studio, open <b>Plugins → Plugins Folder</b> and copy the file in. Restart Studio.</li>
+        <li>Turn on <b>Game Settings → Security → Allow HTTP Requests</b>.</li>
+        <li>Open <b>Plugins → SUBANIMATIONS</b> from the Plugins tab.</li>
+        <li><b>Link it:</b> press <b>Link account</b> in the plugin, then type the one-time code you created under <b>Account → Studio plugin</b>.</li>
+      </ol>
+      <div class="linkhelp">
+        <p class="linkhelp__t">What is the linking code?</p>
+        <p>The code is a short, one-time handshake between your website account and Roblox Studio. You never type your password into the plugin.</p>
+        <ol>
+          <li>On this site, open <b>Account → Studio plugin</b> and press <b>Create link code</b>. You get 6 characters that work once and expire after 15 minutes.</li>
+          <li>In Studio, open <b>Plugins → SUBANIMATIONS</b>, press <b>Link account</b> and enter that code.</li>
+          <li>The plugin swaps the code for its own private access key, saved in Studio's plugin settings. <b>Unlink Studio</b> on the site revokes it at any time.</li>
+        </ol>
+      </div>
+      <a class="btn btn--fire btn--block btn--lg" href="/plugin/SubAnimations.rbxmx" download>Download SubAnimations.rbxmx</a>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-open-account>Create a link code</button>
+        <button class="btn btn--quiet" type="button" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- checkout -->
+  <dialog class="code-ask" id="checkout-dialog" aria-labelledby="checkout-title">
+    <form class="code-ask__box" id="checkout-form">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="checkout-title">Checkout</p>
+      <div class="order" id="checkout-summary">
+        <span class="order__spinner" aria-hidden="true"></span>
+        <p>Loading your order…</p>
+      </div>
+      <div class="field">
+        <label for="checkout-creator">Creator code <span>(optional)</span></label>
+        <div class="field__row">
+          <input id="checkout-creator" type="text" autocomplete="off" autocapitalize="characters"
+                 spellcheck="false" maxlength="32" placeholder="SUBANIMATIONS15">
+          <button class="btn btn--quiet" type="button" id="checkout-apply">Apply</button>
+        </div>
+        <p class="field__hint" id="checkout-creator-hint">Creator codes add bonus credits.</p>
+      </div>
+      <fieldset class="cardfields">
+        <legend>Card details</legend>
+        <label class="field">
+          <span>Name on card</span>
+          <input id="card-name" type="text" autocomplete="cc-name" placeholder="Alex Rivera" required>
+        </label>
+        <label class="field">
+          <span>Card number</span>
+          <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number"
+                 placeholder="4242 4242 4242 4242" maxlength="23" required>
+        </label>
+        <div class="field__pair">
+          <label class="field">
+            <span>Expiry</span>
+            <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
+                   placeholder="MM/YY" maxlength="5" required>
+          </label>
+          <label class="field">
+            <span>Security code</span>
+            <input id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc"
+                   placeholder="CVC" maxlength="4" required>
+          </label>
+        </div>
+      </fieldset>
+      <p class="code-ask__msg" id="checkout-msg" role="alert"></p>
+      <p class="checkout-note">Secure sandbox processor. No real charge is made until Stripe keys are configured.</p>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn--fire" type="submit" id="checkout-pay"><span class="btn__label">Pay</span></button>
+      </div>
+    </form>
+    <div class="code-ask__box" id="checkout-receipt" hidden>
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <span class="receipt__tick" aria-hidden="true">✓</span>
+      <p class="code-ask__title">Payment complete</p>
+      <div class="receipt" id="receipt-body"></div>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-open-account>Open account</button>
+        <button class="btn btn--fire" type="button" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- account -->
+  <dialog class="code-ask code-ask--wide" id="account-dialog" aria-labelledby="account-title">
+    <div class="code-ask__box">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <div class="acct__head">
+        <div>
+          <p class="code-ask__title" id="account-title">Your account</p>
+          <p class="code-ask__sub" id="acct-who">Loading…</p>
+        </div>
+        <div class="acct__credits"><b id="acct-credits">—</b><span id="acct-credit-label">credits</span></div>
+      </div>
+      <div id="account-body" class="acct__body">
+        <p class="acct__loading">Loading your account…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- voice picker -->
+  <dialog class="code-ask code-ask--wide" id="voice-dialog" aria-labelledby="voice-title">
+    <div class="code-ask__box">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="voice-title">Pick a narrator</p>
+      <p class="code-ask__sub">Tap a voice to hear a real neural sample. The one you pick is used for your next video.</p>
+      <ul class="vgrid vgrid--pick" id="voice-pick"></ul>
+      <div class="code-ask__row">
+        <button class="btn btn--fire" type="button" data-close-dialog>Use this voice</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- get my video -->
+  <dialog class="code-ask" id="get-dialog" aria-labelledby="get-title">
+    <form class="code-ask__box" id="get-form">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="get-title">Get my video</p>
+      <p class="code-ask__sub">Enter the code from <b>My videos</b> in the plugin.</p>
+      <input id="get-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="Video code" aria-label="Video code">
+      <p class="code-ask__msg" id="get-msg" role="alert"></p>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn--fire" type="submit"><span class="btn__label">Find my video</span></button>
+      </div>
+    </form>
+    <div class="code-ask__box" id="get-result" hidden>
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="get-result-title">Your video</p>
+      <video class="getvideo" id="get-video" controls playsinline preload="metadata"></video>
+      <p class="code-ask__sub" id="get-meta"></p>
+      <div class="code-ask__row">
+        <a class="btn btn--fire" id="get-download" href="#" download><span class="btn__label">Download MP4</span></a>
+        <button class="btn btn--quiet" type="button" id="get-edit" data-open-editor="">Edit video</button>
+        <button class="btn btn--quiet" type="button" id="get-copy">Copy link</button>
+        <button class="btn btn--quiet" type="button" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- video editor -->
+  <dialog class="code-ask code-ask--editor" id="editor-dialog" aria-labelledby="editor-title">
+    <div class="code-ask__box ed">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <div class="ed__head">
+        <div>
+          <p class="code-ask__title" id="editor-title">Video editor</p>
+          <p class="code-ask__sub" id="ed-sub">Loading your project…</p>
+        </div>
+        <span class="pill" id="ed-status">Draft</span>
+      </div>
+      <div class="ed__body" id="ed-body">
+        <p class="acct__loading">Loading the editor…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- contact -->
+  <dialog class="code-ask" id="contact-dialog" aria-labelledby="contact-title">
+    <form class="code-ask__box" id="contact-form">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="contact-title">Send a message</p>
+      <p class="code-ask__sub">Questions, press, privacy requests or a bug. We reply to your email.</p>
+      <label class="field"><span>Name</span><input id="contact-name" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="field"><span>Email</span><input id="contact-email" type="email" maxlength="200" autocomplete="email" required></label>
+      <label class="field"><span>Topic</span>
+        <select id="contact-subject">
+          <option>Website message</option>
+          <option>Bug report</option>
+          <option>Billing</option>
+          <option>Press</option>
+          <option>Privacy request</option>
+        </select>
+      </label>
+      <label class="field"><span>Message</span><textarea id="contact-body" rows="5" maxlength="4000" required></textarea></label>
+      <p class="code-ask__msg" id="contact-msg" role="alert"></p>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn--fire" type="submit"><span class="btn__label">Send message</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- costs -->
+  <dialog class="code-ask code-ask--wide" id="costs-dialog" aria-labelledby="costs-title">
+    <div class="code-ask__box">
+      <button class="sheet__x" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="code-ask__title" id="costs-title">How filming works</p>
+      <p class="code-ask__sub">Everything is free while SUBANIMATIONS is in beta. There is no trial and no upgrade.</p>
+      <ul class="costlist">
+        <li><b>Free</b><span>AI writes the story, then films it.</span></li>
+        <li><b>Free</b><span>You paste your own script. SUBANIMATIONS keeps every word.</span></li>
+        <li><b>Free</b><span>Chat, edits, previews and downloads.</span></li>
+      </ul>
+      <ul class="rules">
+        <li>No credits are spent and <b>no watermark</b> is added.</li>
+        <li>Film as many videos as you want. Nothing expires.</li>
+        <li>Add <b>Cast: name, name</b> or <b>Style: horror</b> to your prompt to control the story.</li>
+        <li>Your videos are saved to your account with a six-character code.</li>
+        <li>If a render fails, just press Film it again.</li>
+      </ul>
+      <div class="code-ask__row">
+        <button class="btn btn--quiet" type="button" data-open-account>Open account</button>
+        <button class="btn btn--fire" type="button" data-close-dialog>Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js?v=18"></script>
+</body>
+</html>
+
+
+

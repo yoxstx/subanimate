@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: subanimations
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: SUBANIMATIONS_PUBLIC_URL
+        sync: false
+      - key: SUBANIMATIONS_SECRET
+        generateValue: true
+      - key: SUBANIMATIONS_FREE
+        value: "1"
+      - key: SUBANIMATIONS_OPEN
+        value: "0"
+    disk:
+      name: subanimations-data
+      mountPath: /app/data
+      sizeGB: 10
