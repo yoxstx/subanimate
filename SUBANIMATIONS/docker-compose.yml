@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      SUBANIMATIONS_PUBLIC_URL: ${SUBANIMATIONS_PUBLIC_URL:-http://localhost:8000}
+      SUBANIMATIONS_SECRET: ${SUBANIMATIONS_SECRET:-}
+      SUBANIMATIONS_FREE: "1"
+      SUBANIMATIONS_OPEN: "0"
+    volumes:
+      - subanimations-data:/app/data
+
+volumes:
+  subanimations-data:

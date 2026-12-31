@@ -1,0 +1,15 @@
+{
+  "code": "DEMO01",
+  "duration": 40.6,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "watermark": false,
+  "voice": "adam-deeper",
+  "renderSeconds": 185.5,
+  "size": 9524167,
+  "shots": 8,
+  "captions": 8,
+  "title": "Nobody Tell the Teacher",
+  "mood": "comedy"
+}

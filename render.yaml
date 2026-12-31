@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: subanimations-api
+    runtime: docker
+    plan: starter
+    rootDir: SUBANIMATIONS
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SUBANIMATIONS_PUBLIC_URL
+        value: https://subanimate.lilbroontheflow.workers.dev
+      - key: SUBANIMATIONS_SECRET
+        generateValue: true
+      - key: SUBANIMATIONS_FREE
+        value: "1"
+      - key: SUBANIMATIONS_OPEN
+        value: "0"
+    disk:
+      name: subanimations-data
+      mountPath: /app/data
+      sizeGB: 10
